@@ -1,0 +1,41 @@
+network:
+  version: 2
+  wifis:
+    wlp0s20f3:
+      renderer: NetworkManager
+      #renderer: networkd
+      dhcp4: true
+      access-points:
+        "ChinaNet-Xiao":
+          auth:
+            key-management: "psk"
+            password: "passcode_of_your_wifi"
+        "sxbctvnet-326A28":
+          auth:
+            key-management: "psk"
+            password: "passcode_of_your_wifi"
+        "XXXXXXXX-guest": {}
+
+#debug tips
+#
+##check who is controll the wifi network
+### systemctl is-active NetworkManager systemd-networkd
+### nmcli device status
+### networkctl status wlp3s0 --no-paper
+#
+##get netplan config plan
+### sudo netplan get network.renderer
+### sudo netplan get network.wifis.wlp3s0.renderer
+#
+##enable NetworkManager
+### sudo systemctl enable --now NetworkManager
+#
+##config with nm-tray
+### nmcli device wifi list ifname wlp3s0_your wifi_device_name_in_system
+### nmcli --ask device wifi connect "Protal-WiFi" ifname wlp3s0
+#
+## update the yaml config file
+### sudo vim /etc/netplan/50-cloud-init.yaml # update the contents you needed
+### sudo netplan generate
+### sudo netplan try
+### sudo netplan try --timeout 120
